@@ -114,8 +114,11 @@ function state = iExtractJobState(condor_qOut, numJobs)
 
 numPending  = numel(regexp(condor_qOut, '0|1|5'));
 numRunning  = numel(regexp(condor_qOut, '2'));
-numFinished = numel(regexp(condor_qOut, '4'));
 numFailed   = numel(regexp(condor_qOut, '3|6'));
+numFinished = numel(regexp(condor_qOut, '4'));
+
+dctSchedulerMessage(6, '%s: Number of jobs in each state: pending %d, running %d, failed %d, finished %d.', ...
+    mfilename, numPending, numRunning, numFailed, numFinished);
 
 % If all of the jobs that we asked about have finished, then we know the
 % job has finished.
